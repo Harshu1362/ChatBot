@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Analytics Hub</title>
+    <style>
+        /* --- CSS STYLES --- */
+        body, html {
+            margin: 0; padding: 0; height: 100%; overflow: hidden;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* 1. The Background Layer (Your Power BI Report) */
+        #pbi-background-frame {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none; z-index: 1; /* Sits in the back */
+        }
+
+        /* 2. The Floating Chat Button (FAB) */
+        .chat-fab-button {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            width: 65px; height: 65px;
+            background-color: #0078D4; /* Microsoft Blue */
+            border-radius: 50%;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; /* Sits on top of everything */
+            transition: all 0.3s ease;
+        }
+        .chat-fab-button:hover { transform: scale(1.1); background-color: #005a9e; }
+        .chat-fab-icon { width: 32px; height: 32px; fill: white; }
+
+        /* 3. The Floating Chat Window Container */
+            .chat-window-container {
+        position: fixed;
+        bottom: 110px; right: 30px; 
+        
+        /* ✅ FIXED RESIZING: Standard Compact Size */
+        width: 380px;  
+        height: 550px; 
+        
+        /* ✅ RESPONSIVE SAFETY: Ensures it never goes off-screen on small laptops */
+        max-width: 90vw;
+        max-height: 80vh;
+
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        z-index: 9998; 
+        display: none; 
+        flex-direction: column; overflow: hidden;
+        border: 1px solid #e0e0e0;
+        animation: slideUp 0.3s ease-out;
+    }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header for the Chat Window */
+        .chat-header {
+            background-color: #0078D4; color: white;
+            padding: 15px 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 18px;
+        }
+        .close-chat-btn { cursor: pointer; font-size: 24px; }
+        .close-chat-btn:hover { color: #ddd; }
+
+        /* The Iframe holding your Streamlit Bot */
+        #streamlit-frame {
+            flex-grow: 1; border: none; width: 100%; height: 100%;
+            /* Hide Streamlit's default hamburger menu */
+            clip-path: inset(0px 0px 0px 0px); 
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="pbi-background-frame"
+            src="https://app.powerbi.com/reportEmbed?reportId=f8634d3a-fc55-48b9-91a8-9bff8a2c3c47&appId=0933e61b-a568-4d80-baa1-a897bdb4c83b&autoAuth=true&ctid=3dcd35b5-f9c5-48ca-8653-821568ad3397" 
+            allowfullscreen="true">
+    </iframe>
+
+
+    <div class="chat-window-container" id="chatWindow">
+        <div class="chat-header">
+            <span>🧠 SQL Data Assistant</span>
+            <span class="close-chat-btn" onclick="toggleChat()">×</span>
+        </div>
+        <iframe id="streamlit-frame" src="http://localhost:8501/?embed=true"></iframe>
+    </div>
+
+    <div class="chat-fab-button" onclick="toggleChat()" title="Ask AI about the data">
+        <svg class="chat-fab-icon" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+        </svg>
+    </div>
+
+
+    <script>
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+                chatWindow.style.display = 'flex';
+            } else {
+                chatWindow.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
